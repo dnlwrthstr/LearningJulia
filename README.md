@@ -17,14 +17,14 @@ This repository builds on the others in the series:
 | # | Notebook | What it covers | Mirrors |
 |---|---|---|---|
 | 01 | [Arrays, Types and Multiple Dispatch](./notebooks/01_arrays_types_and_dispatch.jl) | 1-based column-major arrays, the type hierarchy, broadcasting with dot syntax, multiple dispatch, a one-hot vector type that makes an embedding lookup free | LearningLinearAlgebra `02_vector_and_linear_transformation`, LearningNeuralNetworks prerequisites 01–02 |
-| 02 | Performance: Loops vs Vectorization | the compiler and type stability, `@code_warntype`, BenchmarkTools, why a plain Julia loop matches numpy's C code, memory allocation and in-place `.=` | LearningNeuralNetworks prerequisites numpy code |
+| 02 | [Performance: Loops vs Vectorization](./notebooks/02_performance_loops_vs_vectorization.jl) | compile time vs run time, a `@simd` loop matching `Base.sum`, type stability (globals, abstract fields, `Vector{Any}`) with `@code_warntype`, allocations removed with fusion, `.=`, `mul!` and views, loop order and cache lines, an allocation-free softmax | LearningNeuralNetworks prerequisites 07–08 |
 | 03 | Automatic Differentiation | dual numbers for forward mode, reverse mode with Zygote (or Enzyme), checked against the hand-built backprop engine and finite differences | LearningNeuralNetworks prerequisites 04, 06 |
 | 04 | Monte Carlo with Distributions.jl | distributions as types, sampling, the law of large numbers and the CLT, a threaded Monte Carlo estimator | LearningProbability `01_probability_distribution`, `04_sampling_and_point_estimation` |
 | 05 | Stochastic Processes | random walks, Brownian motion and geometric Brownian motion, as hand-written loops and with DifferentialEquations.jl's SDE solvers | LearningMathFinance `10_stochastic_processes_and_pricing` |
 | 06 | Portfolio Optimisation with JuMP | minimum-variance and mean-variance portfolios as quadratic programs, CVaR as a linear program, constraints the closed-form solutions cannot handle | LearningMathFinance `04_portfolio_mathematics`, `05_risk_measures` |
 | 07 | A Small Neural Network in Lux | the network of prerequisites notebook 08 in Lux, gradients from Zygote checked against the numpy backward pass | LearningNeuralNetworks prerequisites 08, pytorch 01 |
 
-**Status:** notebook 01 drafted; 02–07 planned.
+**Status:** notebooks 01–02 complete (both run end to end with `scripts/check_notebooks.jl`); 03–07 planned.
 
 ## Getting Started
 
@@ -52,7 +52,7 @@ To run notebooks headlessly and report any cell that errors (the equivalent of `
 julia scripts/check_notebooks.jl notebooks/*.jl
 ```
 
-The check runs a copy of each notebook in a temporary directory, so it never rewrites the files.
+The check runs a copy of each notebook in a temporary directory, so it never rewrites the files. Add `--show-outputs` to print every code cell's output (plots are saved as files and their paths printed), for checking the prose against the numbers.
 
 ## Why Pluto, not Jupyter
 

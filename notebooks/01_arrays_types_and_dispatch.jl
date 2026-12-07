@@ -493,7 +493,7 @@ let
     p = heatmap(1:n_cols, 1:n_rows, linear;
         yflip=true, color=:viridis, colorbar_title="linear index",
         title="Column-major order: memory runs down each column",
-        xlabel="column j", ylabel="row i", size=(800, 450))
+        xlabel="column j", ylabel="row i", size=(800, 450), right_margin=6Plots.mm)
     labels = [(j, i, text(string(linear[i, j]), 11, linear[i, j] > 16 ? :black : :white))
               for i in 1:n_rows for j in 1:n_cols]
     annotate!(p, labels)
