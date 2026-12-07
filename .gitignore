@@ -1,0 +1,19 @@
+# Julia
+*.jl.cov
+*.jl.mem
+/Manifest.toml
+
+# Pluto backups and exports
+*.jl.backup*
+*.plutostate
+*.html
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Datasets downloaded by the notebooks (never committed)
+data/
